@@ -45,6 +45,7 @@ class Value:
         topo = []
 
         def visit(node):
+
             if node in visited:
                 return 
             visited.add(node)
@@ -53,9 +54,8 @@ class Value:
                 visit(parent_node)
 
             topo.append(node)
-        
-        visit(self)
 
+        visit(self)
         self.grad = 1.0
 
         for node in reversed(topo):
