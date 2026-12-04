@@ -20,6 +20,9 @@ class Value:
         out._backward = backward_add
         return out
 
+    def __sub__(self, other):
+        return self + (-other)
+
     def __mul__(self, other):
         out = Value(self.data * other.data, (self, other), "*")
 
@@ -30,13 +33,16 @@ class Value:
         out._backward = backward_mul
         return out
 
+    def __truediv__(self, other):
+        return self * ((other) ** -1)
+
     def __pow__(self, value):
         out = Value(self.data ** value, (self,), "**")
 
-        def backward_pow():
-            self.grad += value * self.data ** (value - 1) * self.grad
+        def backward():
+            self.grad += out.grad * value * self.data ** (value - 1)
 
-        out._backward = backward_pow
+        out._backward = backward
         return out
 
     def __neg__(self):
