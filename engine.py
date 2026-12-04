@@ -39,6 +39,9 @@ class Value:
         out._backward = backward_pow
         return out
 
+    def __neg__(self):
+        return self * Value(-1)
+
     def backward(self):
 
         visited = set()
